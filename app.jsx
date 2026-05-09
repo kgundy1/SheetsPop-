@@ -57,10 +57,10 @@ function Footer({ go }) {
         <div>
           <h5>Help</h5>
           <button>FAQ</button>
-          <button>Refunds</button>
+          <button onClick={() => go('refunds')}>Refunds</button>
           <button>Contact</button>
-          <button>Terms</button>
-          <button>Privacy</button>
+          <button onClick={() => go('terms')}>Terms</button>
+          <button onClick={() => go('privacy')}>Privacy</button>
         </div>
       </div>
       <div className="footer-bottom">
@@ -154,8 +154,15 @@ function ExitModal({ open, close }) {
 function App() {
   const [view, setView] = aS('home');
   const [param, setParam] = aS(null);
-  const [cart, setCart] = aS([]);
-  const [owned, setOwned] = aS([]);
+  const [cart, setCart] = aS(() => {
+    try { return JSON.parse(localStorage.getItem('sheetpop:cart') || '[]'); } catch { return []; }
+  });
+  const [owned, setOwned] = aS(() => {
+    try { return JSON.parse(localStorage.getItem('sheetpop:owned') || '[]'); } catch { return []; }
+  });
+
+  aE(() => { try { localStorage.setItem('sheetpop:cart', JSON.stringify(cart)); } catch {} }, [cart]);
+  aE(() => { try { localStorage.setItem('sheetpop:owned', JSON.stringify(owned)); } catch {} }, [owned]);
   const [toast, setToast] = aS('');
   const [paletteOpen, setPaletteOpen] = aS(false);
   const [exitOpen, setExitOpen] = aS(false);
@@ -218,6 +225,9 @@ function App() {
       case 'success':  return <window.SuccessView go={go} cart={cart} clearCart={clearCart}/>;
       case 'library':  return <window.LibraryView go={go} owned={owned}/>;
       case 'about':    return <window.AboutView go={go}/>;
+      case 'terms':    return <window.TermsView/>;
+      case 'privacy':  return <window.PrivacyView/>;
+      case 'refunds':  return <window.RefundsView/>;
       default:         return <window.HomeView go={go} addToCart={addToCart} openPalette={() => setPaletteOpen(true)}/>;
     }
   };

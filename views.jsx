@@ -818,6 +818,40 @@ function AboutView({ go }) {
   );
 }
 
+// ═══ LEGAL STUBS ═════════════════════════════════════════════════════════
+function LegalView({ title, lastUpdated, children }) {
+  return (
+    <div className="page" style={{ maxWidth: 760 }}>
+      <button className="crumbs" onClick={() => window.scrollTo(0,0)}>Legal</button>
+      <h1 style={{ marginTop: 8 }}>{title}</h1>
+      <p style={{ color:'var(--ink-soft)', fontFamily:'var(--font-mono)', fontSize: 13, marginBottom: 32 }}>Last updated {lastUpdated}</p>
+      <div style={{ lineHeight: 1.7, fontSize: 16 }}>{children}</div>
+    </div>
+  );
+}
+
+function TermsView() {
+  return <LegalView title="Terms of Service" lastUpdated="May 2026">
+    <p>Full terms coming shortly. In the meantime: you buy a template, you own a license to use it personally or commercially. You can't resell or redistribute the template files themselves. Refund requests within 30 days, no questions asked, by emailing support.</p>
+  </LegalView>;
+}
+
+function PrivacyView() {
+  return <LegalView title="Privacy Policy" lastUpdated="May 2026">
+    <p>Full policy coming shortly. In the meantime: we collect your email when you buy a template (to send your downloads) and when you sign up for Free Friday. We don't sell your data. We use a payment processor for transactions — they handle your card details, we never see them.</p>
+  </LegalView>;
+}
+
+function RefundsView() {
+  return <LegalView title="Refund Policy" lastUpdated="May 2026">
+    <p>30 days. No questions. If a template doesn't work for you for any reason, email us within 30 days of purchase and we'll refund it. You can keep the file. The point of buying a $1–$5 template should never be a stressful decision.</p>
+  </LegalView>;
+}
+
+window.TermsView = TermsView;
+window.PrivacyView = PrivacyView;
+window.RefundsView = RefundsView;
+
 window.HomeView = HomeView;
 window.BrowseView = BrowseView;
 window.DetailView = DetailView;
