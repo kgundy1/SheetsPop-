@@ -5,7 +5,6 @@ const { I, Logo, Stars, Price, MiniGrid, TemplateCard } = window;
 
 // ═══ HOME ════════════════════════════════════════════════════════════════
 function HomeView({ go, addToCart, openPalette }) {
-  const featured = window.TEMPLATES.filter(t => t.badge === 'bestseller').slice(0, 3);
   const trending = window.TEMPLATES.slice(0, 4);
   const cats = window.CATS.filter(c => c.id !== 'all');
 
