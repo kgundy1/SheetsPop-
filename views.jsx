@@ -15,9 +15,7 @@ function HomeView({ go, addToCart, openPalette }) {
         <div className="hero-grid">
           <div>
             <div className="counter-strip" style={{ justifyContent:'flex-start', padding:0 }}>
-              <span><span className="pulse-dot"></span><strong>247</strong> bought today</span>
-              <span>·</span>
-              <span><strong>49,218</strong> spreadsheets, popped</span>
+              <span><strong>24</strong> templates · all $1–$5 · pay once, own forever</span>
             </div>
             <h1>Spreadsheets <br/>that <span className="hl">just work</span><br/>and cost <span className="hl hl-pink">a buck</span>.</h1>
             <p className="hero-sub">
@@ -56,31 +54,20 @@ function HomeView({ go, addToCart, openPalette }) {
         </div>
       </section>
 
-      {/* Trending row */}
+      {/* Catalog row */}
       <section className="page section" style={{ paddingTop: 20 }}>
         <div className="section-head">
           <div>
-            <h2>Trending this week</h2>
-            <p style={{ marginTop: 6, fontFamily:'var(--font-mono)', fontSize: 13 }}>
-              <span className="pulse-dot" style={{ display:'inline-block', width:8, height:8, background:'var(--green)', borderRadius:'50%', marginRight:6 }}></span>
-              Updated just now · ranked by purchases in the last 24h
-            </p>
+            <h2>Browse the catalog</h2>
           </div>
           <button className="link" onClick={() => go('browse')}>See all 24 templates {I.arrow({ size: 14 })}</button>
         </div>
         <div className="trend-row">
-          {trending.map((t, i) => {
-            const purch = window.LIVE_PURCHASES[i];
-            return (
-              <div key={t.slug} className="trend-card">
-                <TemplateCard tpl={t} onOpen={(s) => go('detail', s)} onAdd={addToCart}/>
-                <div className="trend-recent">
-                  <span className="pulse-dot"></span>
-                  {purch.who} in {purch.where} · {purch.ago}
-                </div>
-              </div>
-            );
-          })}
+          {trending.map((t) => (
+            <div key={t.slug} className="trend-card">
+              <TemplateCard tpl={t} onOpen={(s) => go('detail', s)} onAdd={addToCart}/>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -99,7 +86,7 @@ function HomeView({ go, addToCart, openPalette }) {
               <button type="submit" className="btn btn-ink">Get Friday's drop {I.arrow({ size: 14 })}</button>
             </form>
             <p style={{ marginTop: 12, fontSize: 13, fontFamily:'var(--font-mono)' }}>
-              <strong>12,418</strong> people already get it · unsubscribe in one click
+              Be one of the first on the list · unsubscribe in one click
             </p>
           </div>
           <div className="friday-preview">
@@ -139,7 +126,6 @@ function HomeView({ go, addToCart, openPalette }) {
               <button className="btn btn-primary btn-lg" onClick={() => addToCart('pop-pass')}>
                 Get the Pop Pass — $29 {I.arrow()}
               </button>
-              <span className="pass-meta">3,847 holders · ☆ 4.9</span>
             </div>
           </div>
           <div className="pass-card">
@@ -160,30 +146,31 @@ function HomeView({ go, addToCart, openPalette }) {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="page section">
-        <div className="section-head">
-          <h2>People <span className="hl hl-pink">like</span> these.</h2>
-          <span className="stars-meta" style={{ fontSize: 16 }}>
-            <Stars rating={4.8} size={16}/> <span style={{ marginLeft: 8 }}>4.8 from 4,217 reviews</span>
-          </span>
-        </div>
-        <div className="testi-row">
-          {window.TESTIMONIALS.map(t => (
-            <div key={t.name} className="testi">
-              <Stars rating={5} size={14}/>
-              <p style={{ marginTop: 12 }}>"{t.quote}"</p>
-              <div className="testi-foot">
-                <div className="testi-av" style={{ background: t.color, color: t.color === '#FFD93D' ? '#0F172A' : '#fff' }}>{t.name[0]}</div>
-                <div>
-                  <div className="testi-name">{t.name}</div>
-                  <div className="testi-role">{t.role}</div>
+      {/* Testimonials — shown only when there are reviews */}
+      {window.TESTIMONIALS.length > 0 && (
+        <section className="page section">
+          <div className="section-head">
+            <h2>People <span className="hl hl-pink">like</span> these.</h2>
+          </div>
+          <div className="testi-row">
+            {window.TESTIMONIALS.map(t => (
+              <div key={t.name} className="testi">
+                <Stars rating={5} size={14}/>
+                <p style={{ marginTop: 12 }}>"{t.quote}"</p>
+                <div className="testi-foot">
+                  <div className="testi-av" style={{ background: t.color, color: t.color === '#FFD93D' ? '#0F172A' : '#fff' }}>{t.name[0]}</div>
+                  <div>
+                    <div className="testi-name">{t.name}</div>
+                    <div className="testi-role">{t.role}</div>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        </section>
+      )}
 
+      <section className="page section">
         <div className="creator-cta">
           <div>
             <h3>Made something good in Excel?</h3>
@@ -218,11 +205,11 @@ function BrowseView({ go, addToCart, initialCat = 'all', initialQuery = '' }) {
       );
     }
     list = list.filter(t => t.price <= maxPrice);
-    if (sort === 'popular') list.sort((a,b) => b.sales - a.sales);
+    if (sort === 'popular') { /* no sales data yet — keep default order */ }
     else if (sort === 'price-low') list.sort((a,b) => a.price - b.price);
     else if (sort === 'price-high') list.sort((a,b) => b.price - a.price);
-    else if (sort === 'rating') list.sort((a,b) => b.rating - a.rating);
-    else if (sort === 'new') list.sort((a,b) => (b.badge === 'new' ? 1 : 0) - (a.badge === 'new' ? 1 : 0));
+    else if (sort === 'rating') list.sort((a,b) => (b.rating ?? 0) - (a.rating ?? 0));
+    else if (sort === 'new') { /* no badge data yet — keep default order */ }
     return list;
   }, [cat, q, sort, maxPrice, excelOnly]);
 
@@ -343,31 +330,33 @@ function DetailView({ slug, go, addToCart, cart }) {
             </div>
           </section>
 
-          <section style={{ marginTop: 40 }}>
-            <h2 style={{ fontSize: 28, marginBottom: 16 }}>Reviews ({tpl.reviews.toLocaleString()})</h2>
-            <div className="review-list">
-              {samples.map((r, i) => (
-                <div key={i} className="review">
-                  <div className="review-head">
-                    <div className="review-who">
-                      <div className="testi-av" style={{ background: ['#00D26A','#FF3D8B','#FFD93D','#7C5CFF'][i % 4], color: i % 4 === 2 ? '#0F172A' : '#fff' }}>{r.name[0]}</div>
-                      <div>
-                        <div className="review-name">{r.name}</div>
-                        <div className="review-role">{r.role}</div>
+          {samples.length > 0 && (
+            <section style={{ marginTop: 40 }}>
+              <h2 style={{ fontSize: 28, marginBottom: 16 }}>Reviews ({(tpl.reviews ?? samples.length).toLocaleString()})</h2>
+              <div className="review-list">
+                {samples.map((r, i) => (
+                  <div key={i} className="review">
+                    <div className="review-head">
+                      <div className="review-who">
+                        <div className="testi-av" style={{ background: ['#00D26A','#FF3D8B','#FFD93D','#7C5CFF'][i % 4], color: i % 4 === 2 ? '#0F172A' : '#fff' }}>{r.name[0]}</div>
+                        <div>
+                          <div className="review-name">{r.name}</div>
+                          <div className="review-role">{r.role}</div>
+                        </div>
                       </div>
+                      {r.verified && <span className="verified">{I.check({ size: 12 })} verified buyer</span>}
                     </div>
-                    {r.verified && <span className="verified">{I.check({ size: 12 })} verified buyer</span>}
+                    <Stars rating={r.stars}/>
+                    <p className="review-text">"{r.text}"</p>
+                    <div className="review-foot">
+                      <span>{r.date}</span>
+                      <span>{r.helpful} found this helpful</span>
+                    </div>
                   </div>
-                  <Stars rating={r.stars}/>
-                  <p className="review-text">"{r.text}"</p>
-                  <div className="review-foot">
-                    <span>{r.date}</span>
-                    <span>{r.helpful} found this helpful</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
+                ))}
+              </div>
+            </section>
+          )}
         </div>
 
         <aside className="detail-right">
@@ -377,7 +366,7 @@ function DetailView({ slug, go, addToCart, cart }) {
           </div>
           <h1>{tpl.name}</h1>
           <p className="detail-problem">{tpl.problem}</p>
-          <Stars rating={tpl.rating} count={tpl.reviews} size={16}/>
+          {tpl.rating != null && <Stars rating={tpl.rating} count={tpl.reviews} size={16}/>}
 
           <div className="detail-buy">
             <Price now={tpl.price} was={tpl.was} size="lg"/>
@@ -404,7 +393,7 @@ function DetailView({ slug, go, addToCart, cart }) {
             <li>{I.check({ size: 16 })} Instant download — no waiting</li>
             <li>{I.check({ size: 16 })} 30-day "no, really" money-back</li>
             <li>{I.check({ size: 16 })} Lifetime updates, free forever</li>
-            <li>{I.check({ size: 16 })} Used by <strong>{tpl.sales.toLocaleString()}</strong> people</li>
+            {tpl.sales != null && <li>{I.check({ size: 16 })} Used by <strong>{tpl.sales.toLocaleString()}</strong> people</li>}
           </ul>
 
           <div className="creator-card">
@@ -609,7 +598,7 @@ function CheckoutView({ go, cart }) {
             {processing ? 'Processing…' : <>Pay ${total.toFixed(2)} & download {I.arrow()}</>}
           </button>
           <ul className="detail-trust" style={{ marginTop: 18 }}>
-            <li>{I.shield({ size: 14 })} Encrypted with Stripe · we never see your card</li>
+            <li>{I.shield({ size: 14 })} Secure checkout · powered by [TODO: payment processor]</li>
             <li>{I.clock({ size: 14 })} Files appear in 5 seconds, also emailed</li>
             <li>{I.check({ size: 14 })} Refund inside 30 days, no awkward email needed</li>
           </ul>
@@ -641,7 +630,7 @@ function CheckoutView({ go, cart }) {
             <div className="sum-row"><span>Tax (8.5%)</span><span>${tax.toFixed(2)}</span></div>
             <div className="sum-row sum-total"><span>Total</span><span>${total.toFixed(2)}</span></div>
           </div>
-          <div className="trust-strip"><span>{I.shield({ size: 14 })} Stripe</span><span>{I.bolt({ size: 14 })} Instant</span><span>30-day refund</span></div>
+          <div className="trust-strip"><span>{I.shield({ size: 14 })} Secure</span><span>{I.bolt({ size: 14 })} Instant</span><span>30-day refund</span></div>
         </aside>
       </div>
     </div>
@@ -679,7 +668,7 @@ function SuccessView({ go, cart, clearCart }) {
             <div className="dl-info">
               <h3>{t.name}</h3>
               <code>{t.slug || 'pop-pass'}.xlsx · also available as Google Sheets</code>
-              <Stars rating={t.rating || 4.9} size={12}/>
+              {t.rating != null && <Stars rating={t.rating} size={12}/>}
             </div>
             <div style={{ display:'flex', flexDirection:'column', gap: 8 }}>
               <button className="btn btn-primary btn-sm">{I.download({ size: 14 })} Excel</button>
@@ -720,7 +709,7 @@ function LibraryView({ go, owned }) {
         <div className="avatar-lg">YN</div>
         <div>
           <h1>Hey, you.</h1>
-          <p style={{ color:'var(--ink-soft)' }}>Member since Apr 2026 · {items.length} templates owned · saved <strong>${(items.length * 8).toFixed(0)}</strong> vs. subscriptions</p>
+          <p style={{ color:'var(--ink-soft)' }}>Member since May 2026 · {items.length} templates owned</p>
         </div>
         <div className="lib-share">
           <button className="btn btn-ghost btn-sm">{I.user({ size: 14 })} Account settings</button>
@@ -792,13 +781,6 @@ function AboutView({ go }) {
         <p>So we made a place to buy great spreadsheets for a buck. That's the whole pitch. We built it because we kept paying $9, $19, $49 a month for tools that did one thing — and we knew an Excel file could do the same thing, better, forever, for the price of a coffee.</p>
       </section>
 
-      <div className="about-stats">
-        <div><strong>49,218</strong><span>spreadsheets sold</span></div>
-        <div><strong>4.8</strong><span>average rating</span></div>
-        <div><strong>$1.92</strong><span>average price</span></div>
-        <div><strong>$0</strong><span>recurring fees · ever</span></div>
-      </div>
-
       <section className="section" style={{ paddingTop: 0 }}>
         <h2 style={{ marginBottom: 28 }}>What we believe</h2>
         <div className="vals-grid">
@@ -828,7 +810,7 @@ function AboutView({ go }) {
       <div className="creator-cta" style={{ marginTop: 60 }}>
         <div>
           <h3>Sell your spreadsheet here.</h3>
-          <p>You keep 80%. We handle hosting, payments, refunds, and finding the people who want it. Average creator earns $1,400 in their first 90 days.</p>
+          <p>You keep 80%. We handle hosting, payments, refunds, and finding the people who want it.</p>
         </div>
         <button className="btn btn-primary">Apply to be a creator {I.arrow()}</button>
       </div>

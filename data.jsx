@@ -16,20 +16,17 @@ const CATS = [
 ];
 
 const CREATORS = [
-  { id:'jt', name:'Jamie T.',   initials:'JT', color:'#00D26A', bio:'Ex-FP&A. Makes the budget templates you actually finish.' },
-  { id:'sk', name:'Sam K.',     initials:'SK', color:'#FF3D8B', bio:'Operations lead turned template nerd. Lives in pivot tables.' },
-  { id:'lr', name:'Lee R.',     initials:'LR', color:'#FFD93D', bio:'PM who got tired of paying $30/mo for a kanban board.' },
-  { id:'mp', name:'Maya P.',    initials:'MP', color:'#7C5CFF', bio:'Indie investor. The stock watchlist is hers.' },
+  { id:'kg', name:'Kevin', initials:'KG', color:'#00D26A', bio:'Solo builder. Makes the templates I wish existed.' },
 ];
 
 // Template factory — keeps lines compact
 const T = (slug, cat, name, problem, price, by, sheets, rows, opts={}) => ({
   slug, cat, name, problem, price, by,
   was: opts.was ?? (price + 2 + Math.floor(price)),
-  rating: opts.rating ?? +(4.6 + Math.random()*0.3).toFixed(1),
-  reviews: opts.reviews ?? (200 + Math.floor(Math.random()*1800)),
-  sales: opts.sales ?? (1200 + Math.floor(Math.random()*8000)),
-  badge: opts.badge ?? null, // 'bestseller' | 'new' | 'free'
+  ...(opts.rating   !== undefined ? { rating:   opts.rating   } : {}),
+  ...(opts.reviews  !== undefined ? { reviews:  opts.reviews  } : {}),
+  ...(opts.sales    !== undefined ? { sales:    opts.sales    } : {}),
+  badge: null,
   tags: opts.tags ?? [],
   sheets, rows,
 });
@@ -38,7 +35,7 @@ const TEMPLATES = [
   // ── Personal Finance ────────────────────────────────────────────────────
   T('monthly-budget', 'finance', 'Monthly Budget Boss',
     'For when "I should make a budget" turns into 8 months of guilt.',
-    1, 'jt', ['Dashboard','Income','Expenses','Categories','Trends'],
+    1, 'kg', ['Dashboard','Income','Expenses','Categories','Trends'],
     [['Category','Budget','Actual','Variance','Status'],
      ['Rent / Mortgage', 1800, 1800, 0, '✓ On track'],
      ['Groceries', 600, 487.20, 112.80, '✓ Under'],
@@ -47,11 +44,11 @@ const TEMPLATES = [
      ['Transportation', 280, 312.10, -32.10, '⚠ Over'],
      ['Subscriptions', 85, 78.99, 6.01, '✓ Under'],
      ['Savings', 800, 800, 0, '✓ On track']],
-    { badge:'bestseller', was:5, sales:9621, tags:['budget','household','classic'] }),
+    { was:5, tags:['budget','household','classic'] }),
 
   T('debt-payoff', 'finance', 'Debt Snowball + Avalanche',
     'Pay off debt fastest. Compare both methods with full interest math.',
-    2, 'jt', ['Debts','Snowball','Avalanche','Schedule'],
+    2, 'kg', ['Debts','Snowball','Avalanche','Schedule'],
     [['Debt','Balance','APR','Min','Payoff'],
      ['Credit card 1', 4280,'22.9%', 128,'Aug 2026'],
      ['Credit card 2', 1850,'18.4%',  55,'Jun 2026'],
@@ -61,7 +58,7 @@ const TEMPLATES = [
 
   T('net-worth', 'finance', 'Net Worth Tracker',
     'Twelve months of "am I actually getting ahead?" — answered.',
-    1, 'jt', ['Net worth','Assets','Liabilities','Trend'],
+    1, 'kg', ['Net worth','Assets','Liabilities','Trend'],
     [['Month','Assets','Liabilities','Net worth','Δ'],
      ['Jan',142800,38400,104400,'—'],
      ['Feb',145200,37900,107300,'+2,900'],
@@ -72,29 +69,29 @@ const TEMPLATES = [
 
   T('savings-goals', 'finance', 'Savings Goal Tracker',
     'Multiple goals, monthly contributions, and a finish line that moves closer.',
-    1, 'jt', ['Goals','Contributions','Progress'],
+    1, 'kg', ['Goals','Contributions','Progress'],
     [['Goal','Target','Saved','% Done','Per mo'],
      ['Emergency fund', 12000, 8400,'70%', 300],
      ['Japan trip',      5000, 1800,'36%', 320],
      ['Down payment',   60000,22500,'38%',1250],
      ['Wedding',        18000, 4200,'23%',1150]],
-    { was:4, badge:'bestseller', tags:['goals','savings'] }),
+    { was:4, tags:['goals','savings'] }),
 
   // ── Business Finance ────────────────────────────────────────────────────
   T('cashflow-13w', 'business', '13-Week Cash Flow Forecast',
     'The one your banker keeps asking for. Inflows, outflows, runway.',
-    3, 'sk', ['Forecast','Inflows','Outflows','Position'],
+    3, 'kg', ['Forecast','Inflows','Outflows','Position'],
     [['Week','Inflows','Outflows','Net','Cash'],
      ['W1', 84000, 72000,  12000, 142000],
      ['W2', 92000, 88000,   4000, 146000],
      ['W3', 78000, 81000,  -3000, 143000],
      ['W4',110000, 84000,  26000, 169000],
      ['W5', 96000, 89000,   7000, 176000]],
-    { was:8, badge:'bestseller', tags:['cash-flow','runway'] }),
+    { was:8, tags:['cash-flow','runway'] }),
 
   T('invoice-pretty', 'business', 'Pretty Invoice Pro',
     'Auto-tax, due dates, and a layout that doesn\'t scream Word 2003.',
-    2, 'sk', ['Invoice','Line items','Clients','Settings'],
+    2, 'kg', ['Invoice','Line items','Clients','Settings'],
     [['#','Description','Qty','Rate','Amount'],
      ['001','Brand strategy session', 4, 175,  700],
      ['002','Logo — 3 concepts',      1,1200, 1200],
@@ -104,7 +101,7 @@ const TEMPLATES = [
 
   T('breakeven', 'business', 'Break-Even Analysis',
     'Find the magic unit number. Sensitivity grid for your pricing chickens.',
-    2, 'sk', ['Break-even','Sensitivity','Chart'],
+    2, 'kg', ['Break-even','Sensitivity','Chart'],
     [['Units','Revenue','Var cost','Fixed','Profit'],
      [100, 12000,  4800, 8000,   -800],
      [200, 24000,  9600, 8000,   6400],
@@ -116,18 +113,18 @@ const TEMPLATES = [
   // ── Project Management ──────────────────────────────────────────────────
   T('gantt', 'projects', 'Gantt Chart',
     'For when "we need a tool for this" would be massive overkill.',
-    2, 'lr', ['Gantt','Tasks','Resources'],
+    2, 'kg', ['Gantt','Tasks','Resources'],
     [['Task','Owner','Start','End','Days'],
      ['Discovery','Sam','Apr 01','Apr 14',14],
      ['Design',  'Lee','Apr 15','May 05',21],
      ['Build',  'Maya','May 06','Jun 10',36],
      ['QA',      'Sam','Jun 11','Jun 18', 8],
      ['Launch',  'All','Jun 19','Jun 22', 4]],
-    { was:5, badge:'bestseller', tags:['gantt','timeline'] }),
+    { was:5, tags:['gantt','timeline'] }),
 
   T('raci', 'projects', 'RACI Matrix',
     'End the "who actually owns this?" meeting. Color-coded.',
-    1, 'lr', ['RACI','Roles','Activities'],
+    1, 'kg', ['RACI','Roles','Activities'],
     [['Activity','PM','Lead','Eng','QA'],
      ['Spec writing','A','R','C','I'],
      ['Architecture','I','A','R','C'],
@@ -138,7 +135,7 @@ const TEMPLATES = [
 
   T('status-dash', 'projects', 'Project Status Dashboard',
     'Milestones, RAG, % done, budget burn — one screen, zero status decks.',
-    2, 'lr', ['Dashboard','Milestones','Budget','Risks'],
+    2, 'kg', ['Dashboard','Milestones','Budget','Risks'],
     [['Milestone','Owner','Due','% Done','Status'],
      ['Discovery sign-off','Sam','Apr 14','100%','🟢 Green'],
      ['Design review',     'Lee','May 05','100%','🟢 Green'],
@@ -150,18 +147,18 @@ const TEMPLATES = [
   // ── Sales & Marketing ───────────────────────────────────────────────────
   T('pipeline-crm', 'sales', 'Sales Pipeline / Lite CRM',
     'A CRM in a spreadsheet. Stages, weighted value, win rate. Done.',
-    2, 'sk', ['Pipeline','Contacts','Activity','Reports'],
+    2, 'kg', ['Pipeline','Contacts','Activity','Reports'],
     [['Deal','Stage','Value','%','Weighted'],
      ['Acme Co',     'Proposal',  24000, 60,14400],
      ['Globex',      'Discovery', 18000, 25, 4500],
      ['Initech',     'Closed Won',32000,100,32000],
      ['Hooli',       'Negotiation',48000,75,36000],
      ['Pied Piper',  'Discovery', 14000, 25, 3500]],
-    { was:6, badge:'bestseller', tags:['CRM','pipeline'] }),
+    { was:6, tags:['CRM','pipeline'] }),
 
   T('marketing-cal', 'sales', 'Content & Marketing Calendar',
     '12 weeks of campaigns, channels, and "wait, did we ship that?".',
-    2, 'sk', ['Calendar','Campaigns','Channels','Briefs'],
+    2, 'kg', ['Calendar','Campaigns','Channels','Briefs'],
     [['Week','Campaign','Channel','Owner','Status'],
      ['W19','Summer launch',  'Email',   'Lee','Drafted'],
      ['W20','Free Friday #34','Email',   'Sam','Scheduled'],
@@ -172,7 +169,7 @@ const TEMPLATES = [
   // ── HR / People Ops ─────────────────────────────────────────────────────
   T('1on1-tracker', 'hr', '1:1 Meeting Tracker',
     'Topics, action items, and the "we agreed to that 3 months ago" receipts.',
-    1, 'lr', ['1:1s','Action items','Themes'],
+    1, 'kg', ['1:1s','Action items','Themes'],
     [['Date','Person','Topic','Action','Status'],
      ['Apr 15','Sam','Q3 priorities','Draft OKRs','Done'],
      ['Apr 22','Lee','Career path',  'Send role doc','Done'],
@@ -182,7 +179,7 @@ const TEMPLATES = [
 
   T('pto-tracker', 'hr', 'PTO & Time-Off Tracker',
     'Accruals, used, balance — without buying yet another HR app.',
-    1, 'lr', ['Balances','Requests','Calendar'],
+    1, 'kg', ['Balances','Requests','Calendar'],
     [['Employee','Accrued','Used','Balance','Pending'],
      ['Sam K.',   18, 8,  10, 2],
      ['Lee R.',   18,12,   6, 0],
@@ -193,7 +190,7 @@ const TEMPLATES = [
   // ── Operations / Inventory ──────────────────────────────────────────────
   T('inventory', 'ops', 'Inventory Tracker',
     'Stock levels, reorder points, and the "why are we out again" report.',
-    2, 'sk', ['Inventory','Reorders','Suppliers'],
+    2, 'kg', ['Inventory','Reorders','Suppliers'],
     [['SKU','Item','On hand','Reorder at','Status'],
      ['SP-001','Mug — green',   142, 50,'OK'],
      ['SP-002','Mug — pink',     38, 50,'⚠ Low'],
@@ -203,7 +200,7 @@ const TEMPLATES = [
 
   T('shift-scheduler', 'ops', 'Shift Scheduler',
     'Two-week schedule with hour totals. No more "who\'s on Saturday?" texts.',
-    1, 'sk', ['Schedule','Hours','Coverage'],
+    1, 'kg', ['Schedule','Hours','Coverage'],
     [['Day','Open','Mid','Close','Hours'],
      ['Mon','Sam','Lee', 'Maya', 24],
      ['Tue','Lee','Maya','Sam',  24],
@@ -215,30 +212,30 @@ const TEMPLATES = [
   // ── Real Estate ─────────────────────────────────────────────────────────
   T('rental-roi', 'realestate', 'Rental Property ROI',
     'Cap rate, cash-on-cash, and the "is this actually a deal?" calculator.',
-    3, 'mp', ['Property','Income','Expenses','Returns'],
+    3, 'kg', ['Property','Income','Expenses','Returns'],
     [['Metric','Value','Notes',' ',' '],
      ['Purchase price',     385000,'',' ',' '],
      ['Down payment',        77000,'20%',' ',' '],
      ['Monthly rent',         2800,'',' ',' '],
      ['Cap rate',           '6.4%','',' ',' '],
      ['Cash-on-cash',       '8.9%','Year 1',' ',' ']],
-    { was:7, badge:'new', tags:['real-estate','ROI'] }),
+    { was:7, tags:['real-estate','ROI'] }),
 
   // ── Investing & Trading ─────────────────────────────────────────────────
   T('stock-watchlist', 'investing', 'Stock Watchlist',
     'Live(ish) prices, % change, and the discipline you keep meaning to have.',
-    2, 'mp', ['Watchlist','Trades','P&L','Notes'],
+    2, 'kg', ['Watchlist','Trades','P&L','Notes'],
     [['Ticker','Last','% Δ','Avg cost','P&L'],
      ['AAPL', 218.40,'+1.2%', 184.20,'+18.6%'],
      ['MSFT', 442.10,'+0.8%', 398.50,'+10.9%'],
      ['NVDA', 138.20,'-2.1%',  92.40,'+49.6%'],
      ['GOOGL',172.85,'+0.4%', 148.90,'+16.1%'],
      ['META', 612.30,'-0.5%', 542.10,'+12.9%']],
-    { was:5, badge:'bestseller', tags:['stocks','watchlist'] }),
+    { was:5, tags:['stocks','watchlist'] }),
 
   T('position-sizing', 'investing', 'Position Sizing Calculator',
     'Risk per trade, stop distance, position size. Never size by vibes again.',
-    2, 'mp', ['Calculator','Risk model','Log'],
+    2, 'kg', ['Calculator','Risk model','Log'],
     [['Field','Value','Notes',' ',' '],
      ['Account size', 50000,'',' ',' '],
      ['Risk per trade','1.5%','= $750',' ',' '],
@@ -250,18 +247,18 @@ const TEMPLATES = [
   // ── Planning & Decisions ────────────────────────────────────────────────
   T('decision-matrix', 'planning', 'Decision Matrix',
     "For when you can't decide between two job offers at 11pm.",
-    1, 'lr', ['Matrix','Weights','Rankings'],
+    1, 'kg', ['Matrix','Weights','Rankings'],
     [['Criteria','Weight','Option A','Option B','Option C'],
      ['Salary',          5, 8, 9, 6],
      ['Growth',          4, 9, 6, 8],
      ['Work-life',       4, 6, 8, 9],
      ['Commute',         3, 4, 9, 8],
      ['Team',            3, 9, 7, 6]],
-    { was:4, badge:'bestseller', tags:['decision','weighted'] }),
+    { was:4, tags:['decision','weighted'] }),
 
   T('annual-goals', 'planning', 'Annual Goal Tracker',
     'Quarter-by-quarter goals that survive past Feb 14th.',
-    1, 'lr', ['Goals','Quarters','Habits','Reviews'],
+    1, 'kg', ['Goals','Quarters','Habits','Reviews'],
     [['Goal','Q1','Q2','Q3','Q4'],
      ['Read 24 books',   8,12,'',''],
      ['Run 500mi',     112,'','',''],
@@ -273,7 +270,7 @@ const TEMPLATES = [
   // ── Lifestyle & Personal ────────────────────────────────────────────────
   T('habit-tracker', 'lifestyle', 'Habit Tracker',
     '30 days of dots. The most satisfying spreadsheet you\'ll fill in.',
-    1, 'lr', ['Habits','Streaks','Stats'],
+    1, 'kg', ['Habits','Streaks','Stats'],
     [['Day','Workout','Read','Meditate','Sleep'],
      ['M','✓','✓','✓','7.5h'],
      ['T','✓','✓','—','6.8h'],
@@ -284,7 +281,7 @@ const TEMPLATES = [
 
   T('wedding-planner', 'lifestyle', 'Wedding Planner',
     'Budget, guest list, vendor tracker — without spending $400 on an app.',
-    3, 'jt', ['Budget','Guests','Vendors','Timeline'],
+    3, 'kg', ['Budget','Guests','Vendors','Timeline'],
     [['Category','Budgeted','Spent','Remaining','% Used'],
      ['Venue',     12000, 12000,    0,'100%'],
      ['Catering',   8000,  4500, 3500,'56%'],
@@ -296,7 +293,7 @@ const TEMPLATES = [
   // ── Utility & Misc ──────────────────────────────────────────────────────
   T('time-tracker', 'utility', 'Time Tracker',
     'Hours, projects, billable rates. Your invoice, but accurate this time.',
-    1, 'sk', ['Time','Projects','Invoice'],
+    1, 'kg', ['Time','Projects','Invoice'],
     [['Date','Project','Hours','Rate','Total'],
      ['Apr 28','Acme — design',    4.5,150, 675],
      ['Apr 29','Globex — strategy',2.0,200, 400],
@@ -305,45 +302,11 @@ const TEMPLATES = [
     { was:3, tags:['time','billable'] }),
 ];
 
-// Reviews data
-const REVIEWS = [
-  { tplSlug:'monthly-budget', name:'Sarah K.',  role:'Operations lead at a 12-person agency', stars:5,
-    text:"This replaced a $9/mo app I'd been using for 3 years. I feel slightly insulted by past me.", helpful:42, verified:true, date:'Apr 28, 2026' },
-  { tplSlug:'monthly-budget', name:'Marcus T.', role:'New homeowner, terrified', stars:5,
-    text:"Filled it in on a Sunday. Found $340/mo I had no idea I was burning on subscriptions. Worth the dollar 340x.", helpful:28, verified:true, date:'Apr 21, 2026' },
-  { tplSlug:'monthly-budget', name:'Priya R.',  role:'Therapist, hates spreadsheets', stars:4,
-    text:"I am the world's least spreadsheet-y person and even I figured this out in 20 minutes. The variance column is the secret sauce.", helpful:19, verified:true, date:'Apr 14, 2026' },
-  { tplSlug:'monthly-budget', name:'Daniel L.', role:'Freelancer in Lisbon', stars:5,
-    text:"Bought this and the Pretty Invoice one. $3 for two tools that do my whole back office. Wild.", helpful:14, verified:true, date:'Apr 09, 2026' },
-  { tplSlug:'monthly-budget', name:'Anna B.',   role:'Couple\'s shared account', stars:5,
-    text:"My partner and I now have a Sunday \"budget date\". I cannot believe I just typed that.", helpful:8, verified:true, date:'Apr 02, 2026' },
-];
+const REVIEWS = [];
 
-// Live ticker — recent purchases
-const LIVE_PURCHASES = [
-  { who:'Sarah',  where:'Austin, TX',     tpl:'Decision Matrix',           ago:'12 min ago' },
-  { who:'Marcus', where:'Brooklyn, NY',   tpl:'13-Week Cash Flow',         ago:'4 min ago'  },
-  { who:'Priya',  where:'London, UK',     tpl:'Habit Tracker',             ago:'just now'   },
-  { who:'Diego',  where:'Mexico City',    tpl:'Stock Watchlist',           ago:'2 min ago'  },
-  { who:'Yuki',   where:'Tokyo',          tpl:'Pretty Invoice Pro',        ago:'7 min ago'  },
-  { who:'Anna',   where:'Berlin',         tpl:'Monthly Budget Boss',       ago:'just now'   },
-  { who:'Tomás',  where:'Lisbon',         tpl:'Wedding Planner',           ago:'9 min ago'  },
-  { who:'Jess',   where:'Sydney',         tpl:'Sales Pipeline',            ago:'3 min ago'  },
-  { who:'Omar',   where:'Dubai',          tpl:'Net Worth Tracker',         ago:'just now'   },
-  { who:'Lina',   where:'Toronto',        tpl:'Project Status Dashboard',  ago:'6 min ago'  },
-];
+const LIVE_PURCHASES = [];
 
-const TESTIMONIALS = [
-  { name:'Reema A.', role:'Operations lead at a 12-person agency',
-    quote:"We were paying $312/mo across 6 different apps to do what these 4 spreadsheets do. I'm not joking. I checked.",
-    color:'#00D26A' },
-  { name:'James P.', role:'Freelance illustrator',
-    quote:"Bought the Pretty Invoice and the Time Tracker. Sent my first non-embarrassing invoice that night. $3 well spent.",
-    color:'#FF3D8B' },
-  { name:'Cole D.',  role:'Solo founder, indie SaaS',
-    quote:"The 13-week cash flow saved my company. Found a 4-week dip nobody had noticed. Bought the Pop Pass an hour later.",
-    color:'#FFD93D' },
-];
+const TESTIMONIALS = [];
 
 window.CATS = CATS;
 window.CREATORS = CREATORS;

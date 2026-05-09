@@ -126,7 +126,7 @@ function TemplateCard({ tpl, onOpen, onAdd, accent }) {
         <p className="problem">{tpl.problem}</p>
         <div className="tcard-foot">
           <Price now={tpl.price} was={tpl.was}/>
-          <Stars rating={tpl.rating} count={tpl.reviews}/>
+          {tpl.rating != null && <Stars rating={tpl.rating} count={tpl.reviews}/>}
           <button className="tcard-quickadd" onClick={(e) => { e.stopPropagation(); onAdd(tpl.slug); }}
                   aria-label={`Add ${tpl.name} to cart`}>
             {I.plus({ size: 16 })}
@@ -137,34 +137,9 @@ function TemplateCard({ tpl, onOpen, onAdd, accent }) {
   );
 }
 
-// ── Live ticker (toast bottom-left) ──────────────────────────────────────
+// ── Live ticker (neutered — data array is empty) ─────────────────────────
 function LiveTicker() {
-  const [idx, setIdx] = usS(0);
-  const [show, setShow] = usS(true);
-  const [dismissed, setDismissed] = usS(false);
-  usE(() => {
-    if (dismissed) return;
-    const t1 = setTimeout(() => setShow(true), 2000);
-    const t2 = setInterval(() => {
-      setShow(false);
-      setTimeout(() => { setIdx(i => (i + 1) % window.LIVE_PURCHASES.length); setShow(true); }, 400);
-    }, 7000);
-    return () => { clearTimeout(t1); clearInterval(t2); };
-  }, [dismissed]);
-  if (dismissed || !show) return null;
-  const p = window.LIVE_PURCHASES[idx];
-  const initial = p.who[0];
-  const colors = ['#00D26A','#FF3D8B','#FFD93D','#7C5CFF'];
-  return (
-    <div className="live-ticker" key={idx}>
-      <div className="live-ticker-av" style={{ background: colors[idx % 4] }}>{initial}</div>
-      <div className="live-ticker-text">
-        <strong>{p.who}</strong> in {p.where} bought <strong>{p.tpl}</strong>
-        <em>{p.ago} · <span className="pulse-dot" style={{ display:'inline-block', width:6, height:6, marginRight:4 }}></span>live</em>
-      </div>
-      <button className="x" onClick={() => setDismissed(true)} aria-label="Dismiss">{I.x({ size: 14 })}</button>
-    </div>
-  );
+  return null;
 }
 
 // ── Free Friday top bar ──────────────────────────────────────────────────
@@ -177,7 +152,7 @@ function FridayBar({ go }) {
       <span>·</span>
       <a onClick={() => go('home')}>Get on the list</a>
       <span>·</span>
-      <span>This week: <strong>Habit Tracker</strong> · 12,418 already on the list</span>
+      <span>This week: <strong>Habit Tracker</strong> · Get next Friday's drop in your inbox.</span>
       <button className="x" onClick={() => setOpen(false)} aria-label="Dismiss">{I.x({ size: 14 })}</button>
     </div>
   );
